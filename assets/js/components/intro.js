@@ -290,8 +290,6 @@ export function createIntro({ field, lenis, onDone = () => {} }) {
     void flash.offsetWidth;
     flash.classList.add('is-on');
     score?.impact();
-    clearTimeout(cueTimer);
-    root.classList.remove('wants-sound', 'is-nudge');
   };
 
   const reveal = () => {
@@ -307,8 +305,7 @@ export function createIntro({ field, lenis, onDone = () => {} }) {
     cancelAnimationFrame(raf);
     field.endFx();
     root.hidden = true;
-    root.classList.remove('is-ending', 'is-playing', 'is-running', 'wants-sound', 'has-sound', 'is-nudge');
-    clearTimeout(cueTimer);
+    root.classList.remove('is-ending', 'is-playing', 'is-running');
     cap.innerHTML = '';
     if (!revealed) reveal();
     stopListening();
@@ -413,9 +410,6 @@ export function createIntro({ field, lenis, onDone = () => {} }) {
         score.start(t);
         if (riserOn) score.riser(Math.max(0.3, T.flash - t));
         stopListening();
-        clearTimeout(cueTimer);
-        if (root.classList.contains('wants-sound')) root.classList.add('has-sound');
-        root.classList.remove('wants-sound', 'is-nudge');
       } catch (e) {
         score = null;
       }
@@ -423,47 +417,26 @@ export function createIntro({ field, lenis, onDone = () => {} }) {
     if (ctx.state === 'running') go();
     else ctx.resume?.().then(go, () => {});
   };
-  // The first click, tap, swipe or key press anywhere lets the music in. Every event that
-  // browsers count as an interaction is listened for; a wheel or trackpad scroll is not one
-  // of them, so trying to scroll only makes the sound cue pulse.
+  // Nothing on screen asks for it: the music comes in on the visitor's first click, tap,
+  // swipe or key press, whatever it is. Every event browsers count as an interaction is
+  // listened for (a wheel or trackpad scroll is not one of them).
   const onGesture = () => {
     window.__unlockAudio?.();
     tryAudio();
   };
   const GESTURES = ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'click', 'keydown'];
-  let cueTimer = 0;
-  let nudgeTimer = 0;
-  const onWheel = () => {
-    if (!root.classList.contains('wants-sound')) return;
-    root.classList.add('is-nudge');
-    clearTimeout(nudgeTimer);
-    nudgeTimer = setTimeout(() => root.classList.remove('is-nudge'), 900);
-  };
-  const listen = () => {
-    GESTURES.forEach((g) => window.addEventListener(g, onGesture, { capture: true, passive: true }));
-    window.addEventListener('wheel', onWheel, { passive: true });
-  };
-  const stopListening = () => {
-    GESTURES.forEach((g) => window.removeEventListener(g, onGesture, { capture: true }));
-    window.removeEventListener('wheel', onWheel);
-  };
+  const listen = () => GESTURES.forEach((g) => window.addEventListener(g, onGesture, { capture: true, passive: true }));
+  const stopListening = () => GESTURES.forEach((g) => window.removeEventListener(g, onGesture, { capture: true }));
 
   const begin = () => {
     if (state === 'running') return;
     state = 'running';
     root.classList.add('is-running');
-    root.classList.remove('wants-sound', 'has-sound', 'is-nudge');
     score = null;
     last = performance.now();
     raf = requestAnimationFrame(step);
     tryAudio();
-    if (!score) {
-      listen();
-      // if the browser hasn't let the music in by itself within a beat, ask for a tap
-      cueTimer = setTimeout(() => {
-        if (!score && state === 'running' && !flashed) root.classList.add('wants-sound');
-      }, 450);
-    }
+    if (!score) listen();
   };
 
   /** Every load: the film starts straight away. */

@@ -3,7 +3,8 @@
    html.is-intro is set before first paint by the script in <head>. */
 
 /* While the film plays, the page can't scroll anyway. Turning off touch panning means every
-   touch, a swipe included, counts as the interaction browsers need before they allow sound. */
+   touch, a swipe included, counts as the interaction browsers need before they allow sound,
+   so the music comes in on whatever the visitor does first, without asking. */
 html.is-intro,
 html.is-intro * {
   touch-action: none !important;
@@ -131,85 +132,6 @@ html.is-intro .intro,
 }
 .intro.is-running .intro__track {
   opacity: 1;
-}
-
-/* Sound cue, in the top bar. Browsers only allow sound after a click, tap or key press, so
-   when the music can't start by itself this asks for one. It is not a button and the film
-   doesn't wait for it; it goes away the moment the music starts. */
-.intro__bar--top {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 var(--gutter);
-}
-.intro__sound {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 13px;
-  letter-spacing: 0.01em;
-  color: var(--ink-2);
-  opacity: 0;
-  translate: 0 -6px;
-  transition: opacity 0.7s, translate 0.7s var(--ease), color 0.3s;
-}
-.intro.wants-sound .intro__sound {
-  opacity: 1;
-  translate: 0 0;
-}
-.intro.is-nudge .intro__sound {
-  color: var(--ink);
-}
-.intro__eq {
-  display: inline-flex;
-  align-items: center;
-  gap: 2.5px;
-  height: 14px;
-}
-.intro__eq i {
-  width: 2px;
-  height: 3px;
-  border-radius: 1px;
-  background: currentColor;
-}
-.intro.wants-sound .intro__eq i {
-  animation: eq-wait 1.8s ease-in-out infinite;
-  animation-delay: calc(var(--k) * 0.16s);
-}
-.intro.is-nudge .intro__eq i {
-  animation-duration: 0.7s;
-}
-@keyframes eq-wait {
-  0%, 100% { height: 3px; }
-  50% { height: 9px; }
-}
-/* the music has started: the bars come alive for a moment, then the cue leaves */
-.intro.has-sound .intro__sound {
-  opacity: 0;
-  transition: opacity 0.6s 1.1s, translate 0.7s var(--ease);
-}
-.intro.has-sound .intro__ask {
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.intro.has-sound .intro__eq i {
-  animation: eq-live 0.42s ease-in-out infinite alternate;
-  animation-delay: calc(var(--k) * -0.13s);
-}
-@keyframes eq-live {
-  from { height: 3px; }
-  to { height: 14px; }
-}
-.for-touch {
-  display: none;
-}
-@media (hover: none) and (pointer: coarse) {
-  .for-touch {
-    display: inline;
-  }
-  .for-pointer {
-    display: none;
-  }
 }
 
 /* the ending: bars part like a curtain, texture lifts */
