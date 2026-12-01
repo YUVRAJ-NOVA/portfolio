@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yuvraj Singh Kushwah, AI engineer and data scientist</title>
+  <meta name="description" content="Portfolio of Yuvraj Singh Kushwah, an AI engineer and data scientist from Bhopal building spatial audio, grounded generation and churn-prediction systems, and researching tabular foundation models and LLM memory.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Yuvraj Singh Kushwah, AI engineer and data scientist">
+  <meta property="og:description" content="Denoise the hero, run attention over the bio, listen to ORBITUNE in 3D and ask the portfolio a question.">
+  <meta property="og:type" content="website">
+  <!-- After deploying, change this to the full URL, e.g. https://yuvraj.vercel.app/assets/img/og.jpg -->
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/lenis.css?v=10">
+  <link rel="stylesheet" href="assets/css/base.css?v=10">
+  <link rel="stylesheet" href="assets/css/sections.css?v=10">
+  <link rel="stylesheet" href="assets/css/components.css?v=10">
+  <link rel="stylesheet" href="assets/css/intro.css?v=10">
+  <link rel="stylesheet" href="assets/css/typography.css?v=10">
+  <script>
+    // The opening sequence plays on every load (skipped only for visitors who ask their
+    // system for reduced motion). Decided before first paint so the page never flashes.
+    (function () {
+      var d = document.documentElement;
+      var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!rm) {
+        d.classList.add('is-intro');
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        // failsafe: never leave the page hidden if scripts fail to load
+        setTimeout(function () { if (!window.__introStarted) d.classList.remove('is-intro'); }, 6000);
+      }
+
+      // Browsers only let sound start inside a click, tap or key press (or on sites the visitor
+      // has allowed to play sound). This prepares the AudioContext; the intro calls it at load
+      // and again on the visitor's first click, tap or key press.
+      function silentWav() {
+        var n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer);
+        var w = function (o, s) { for (var i = 0; i < s.length; i++) b[o + i] = s.charCodeAt(i); };
+        w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt ');
+        v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+        v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+        w(36, 'data'); v.setUint32(40, n, true); for (var i = 44; i < 44 + n; i++) b[i] = 128;
+        return URL.createObjectURL(new Blob([b], { type: 'audio/wav' }));
+      }
+      window.__unlockAudio = function () {
+        try {
+          // iOS: play through the ringer switch, like a video would
+          if (navigator.audioSession) navigator.audioSession.type = 'playback';
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (AC && !window.__introAudio) window.__introAudio = new AC({ latencyHint: 'playback' });
+          if (window.__introAudio && window.__introAudio.state !== 'running') window.__introAudio.resume();
+          var a = new Audio(silentWav());
+          var p = a.play();
+          if (p && p.catch) p.catch(function () {});
+        } catch (e) {}
+        return window.__introAudio || null;
+      };
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="field" aria-hidden="true"></canvas>
+
+  <!-- ============ OPENING SEQUENCE ============ -->
+  <div class="intro" id="intro" role="region" aria-label="Opening sequence">
+    <div class="intro__veil"></div>
+    <div class="intro__grain"></div>
+    <div class="intro__flash" id="introFlash"></div>
+    <p class="intro__cap" id="introCap" aria-live="polite"></p>
+    <div class="intro__bar intro__bar--top">
+      <p class="intro__sound" aria-hidden="true">
+        <span class="intro__eq"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i></span>
+        <span class="intro__ask"><span class="for-pointer">Click anywhere for sound</span><span class="for-touch">Tap anywhere for sound</span></span>
+      </p>
+    </div>
+    <div class="intro__bar intro__bar--bot">
+      <span class="intro__track" aria-hidden="true"><i id="introProgress"></i></span>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="wrap nav__in">
+      <a class="nav__mark" href="#top">Yuvraj Singh Kushwah</a>
+      <nav class="nav__links" id="navLinks" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#research">Research</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#ask">Ask</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="nav__k" id="openPalette" type="button" aria-label="Open command menu">
+        <svg class="nav__icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.4 10.4 3.2 3.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Search or ask</span><kbd>⌘K</kbd>
+      </button>
+      <button class="nav__menu" id="navMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top" data-field="name" data-alpha="1">
+      <div class="hero__pin" id="heroPin">
+      <h1 class="sr-only">Yuvraj Singh Kushwah, AI engineer and data scientist</h1>
+      <div class="hero__stage" id="heroStage" title="Click to resample"></div>
+      <div class="wrap hero__foot" id="heroFoot">
+        <div>
+          <p class="hero__title"><span data-swap id="heroLine">I build AI systems that listen, retrieve and reason.</span></p>
+          <p class="hero__sub">I’m Yuvraj Singh Kushwah, an AI engineer and data scientist from Bhopal. I build learning systems end to end, from the SQL to the shader, and I want to research tabular foundation models and how LLMs remember.</p>
+          <div class="hero__controls">
+            <div class="lens" role="group" aria-label="Read my work as">
+              <span>Read my work as</span>
+              <div class="seg" id="lens">
+                <button type="button" data-lens="ai" aria-pressed="true">AI engineer</button>
+                <button type="button" data-lens="ds" aria-pressed="false">Data scientist</button>
+              </div>
+            </div>
+            <div class="hero__ctas">
+              <a class="btn btn--light" href="#work">See selected work</a>
+              <a class="btn btn--ghost" href="#ask">Ask my portfolio</a>
+            </div>
+          </div>
+        </div>
+        <p class="readout" id="readout" aria-live="off">
+          <span class="readout__steps" id="readoutSteps">Denoising, step 50 of 50</span>
+          <span class="readout__bar"><i id="readoutBar"></i></span>
+          <span id="readoutHint">Move to perturb. Click to resample.</span>
+          <span class="scrollcue">Scroll to dive in <i></i></span>
+        </p>
+      </div>
+      <p class="dive__cap" id="diveCap" aria-hidden="true">Now, let’s look inside.</p>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="chapter" id="about" data-field="cloud" data-alpha=".42">
+      <div class="wrap">
+        <h2 class="sr-only">About</h2>
+        <p class="about__hint" id="attnHint">This is self-attention over my bio. Hover or tap a word to see what it attends to.</p>
+        <div class="attn" id="attn">
+          <p class="attn__text" id="attnText"></p>
+          <svg class="attn__arcs" id="attnArcs" aria-hidden="true"></svg>
+          <div class="attn__tip" id="attnTip" role="status"></div>
+        </div>
+
+        <div class="about__grid">
+          <figure class="portrait" id="portrait">
+            <img src="assets/img/portrait-photo.webp" alt="Portrait of Yuvraj Singh Kushwah in a navy blazer, arms crossed, smiling" width="960" height="960" loading="lazy" decoding="async">
+            <img class="portrait__top" src="assets/img/portrait-illustration.webp" alt="" width="960" height="960" loading="lazy" decoding="async">
+            <span class="portrait__ring" aria-hidden="true"></span>
+            <figcaption>Photo, with an illustrated me under the lens</figcaption>
+          </figure>
+          <div>
+            <dl class="facts" id="facts"></dl>
+            <div class="about__links" id="aboutLinks"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============ -->
+    <section class="chapter" id="work" data-field="cloud" data-alpha=".14">
+      <div class="wrap">
+        <div class="chapter__head">
+          <h2 class="chapter__title">Selected work, written up as model cards.</h2>
+          <p class="chapter__intro">Each project lists the task, how it works, what it achieved and where it still falls short. The panels are live: play with them.</p>
+        </div>
+        <div class="cards" id="cards"></div>
+        <div class="archive">
+          <h3>More on GitHub</h3>
+          <ul id="archive"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESEARCH ============ -->
+    <section class="chapter" id="research" data-field="surface" data-alpha=".95">
+      <div class="wrap">
+        <div class="chapter__head">
+          <h2 class="chapter__title">What I want to research next.</h2>
+          <p class="chapter__intro">Three open questions I keep coming back to. Behind them, gradient descent is still finding its way to the minimum.</p>
+        </div>
+        <div class="research__grid">
+          <div class="questions" id="questions"></div>
+          <div class="research__stage" id="researchStage" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="chapter" id="skills" data-field="cloud" data-alpha=".12">
+      <div class="wrap">
+        <div class="chapter__head">
+          <h2 class="chapter__title">Skills, as an embedding space.</h2>
+          <p class="chapter__intro">Related skills sit close together. Drag to rotate, hover a point to see its nearest neighbours, or type what you need and I’ll find the closest matches.</p>
+        </div>
+        <div class="space" id="space">
+          <div class="space__top">
+            <label class="space__query">
+              <span class="sr-only">Query the skills space</span>
+              <input class="field-input" id="spaceQuery" type="search" placeholder="Try “churn”, “agents” or “dashboards”" autocomplete="off">
+            </label>
+            <div class="space__legend" id="spaceLegend" role="group" aria-label="Clusters"></div>
+          </div>
+          <div class="space__body">
+            <div class="space__fig" id="spaceFig"><canvas aria-label="3D scatter plot of skills grouped by cluster" role="img"></canvas></div>
+            <aside class="space__side" id="spaceSide" aria-live="polite"></aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section class="chapter" id="experience" data-field="cloud" data-alpha=".12">
+      <div class="wrap">
+        <div class="chapter__head">
+          <h2 class="chapter__title">Experience, as a training log.</h2>
+          <p class="chapter__intro">Every checkpoint taught the model something. Scroll and the curve follows along.</p>
+        </div>
+        <div class="log">
+          <div class="log__chart">
+            <h3>Learning curve</h3>
+            <p>Illustrative: the shape is a metaphor, the checkpoints are real.</p>
+            <div class="log__fig" id="logFig"><svg aria-hidden="true"></svg></div>
+          </div>
+          <ol class="log__list" id="logList"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CREDENTIALS ============ -->
+    <section class="chapter" id="credentials" data-field="cloud" data-alpha=".12">
+      <div class="wrap">
+        <div class="chapter__head">
+          <h2 class="chapter__title">Credentials, as a leaderboard.</h2>
+          <p class="chapter__intro">Scores where there are scores, sorted the way a benchmark would be. Open any row to see the certificate.</p>
+        </div>
+        <div class="badges" id="badges"></div>
+        <table class="board is-pending" id="board">
+          <thead><tr><th scope="col">Evaluation</th><th scope="col">Issued by</th><th scope="col">Score</th><th scope="col">Date</th><th scope="col"><span class="sr-only">Certificate</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <ul class="honours" id="honours"></ul>
+      </div>
+    </section>
+
+    <!-- ============ ASK ============ -->
+    <section class="chapter" id="ask" data-field="cloud" data-alpha=".18">
+      <div class="wrap">
+        <div class="chapter__head">
+          <h2 class="chapter__title">Ask my portfolio.</h2>
+          <p class="chapter__intro">Answers are retrieved, not generated: BM25 search over passages I wrote, running entirely in your browser. If the answer isn’t in them, it says so instead of guessing.</p>
+        </div>
+        <div class="ask">
+          <div class="ask__chat">
+            <div class="ask__log" id="askLog" aria-live="polite"></div>
+            <form class="ask__form" id="askForm" autocomplete="off">
+              <label class="sr-only" for="askInput">Your question</label>
+              <input class="field-input" id="askInput" type="text" placeholder="Ask about projects, experience or skills" maxlength="200">
+              <button class="btn btn--light" type="submit">Ask</button>
+            </form>
+            <div class="ask__chips" id="askChips"></div>
+          </div>
+          <aside class="ask__trace" id="askTrace">
+            <h3>Retrieval trace</h3>
+            <p>What the search matched, and how strongly.</p>
+            <div class="trace__q" id="traceQ"></div>
+            <ol class="trace__list" id="traceList"></ol>
+            <p class="trace__empty" id="traceEmpty">Ask something to see the ranked passages.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact" data-field="rings" data-alpha=".44">
+      <div class="contact__stage" id="contactStage" aria-hidden="true"></div>
+      <div class="wrap contact__in">
+        <h2 class="contact__title">Have a role, a dataset or a hard question?</h2>
+        <p class="contact__sub">I’m open to AI engineering and data science roles and can join immediately. I reply to every email.</p>
+        <div class="contact__mail">
+          <a class="addr" id="mailLink" href="mailto:yuvrajsk.bpl@gmail.com">yuvrajsk.bpl@gmail.com</a>
+          <button class="btn btn--ghost" id="copyMail" type="button">Copy email</button>
+        </div>
+        <div class="contact__links" id="contactLinks"></div>
+        <p class="contact__time" id="clock"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap site-foot__in">
+      <span>© <span id="year">2026</span> Yuvraj Singh Kushwah</span>
+      <button class="replay" id="replayIntro" type="button">Replay the opening</button>
+      <span>Hand-written HTML, CSS and JavaScript: a WebGL2 particle field, Web Audio HRTF and in-browser BM25. One dependency, Lenis.</span>
+    </div>
+  </footer>
+
+  <dialog class="palette" id="palette" aria-label="Command menu">
+    <div class="palette__in">
+      <label class="sr-only" for="paletteInput">Search or ask</label>
+      <input id="paletteInput" type="text" placeholder="Jump to a section, open a link or ask a question" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="paletteList">
+      <kbd>esc</kbd>
+    </div>
+    <ul class="palette__list" id="paletteList" role="listbox"></ul>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Certificate">
+    <div class="lightbox__bar"><span id="lightboxTitle"></span><button class="btn btn--ghost" id="lightboxClose" type="button">Close</button></div>
+    <img id="lightboxImg" alt="">
+  </dialog>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet__panel" id="sheetPanel" data-lenis-prevent>
+      <button class="sheet__close" id="sheetClose" type="button" aria-label="Close the model card">
+        <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div id="sheetBody"></div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="assets/js/main.js?v=10"></script>
+</body>
+</html>
